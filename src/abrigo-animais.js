@@ -23,10 +23,16 @@ class ExtratorBrinquedos {
     if (!brinquedosString) throw new Error("Brinquedo inválido");
     const listaBrinquedos = brinquedosString.split(",");
     if (listaBrinquedos.length <= 1) throw new Error("Brinquedo inválido");
+    const brinquedosUnicos = new Set();
     for (const brinquedo of listaBrinquedos) {
       if (!BrinquedosEnum[brinquedo]) {
         throw new Error("Brinquedo inválido");
       }
+
+      if (brinquedosUnicos.has(brinquedo)) {
+        throw new Error("Brinquedo inválido");
+      }
+      brinquedosUnicos.add(brinquedo);
     }
   }
 }
