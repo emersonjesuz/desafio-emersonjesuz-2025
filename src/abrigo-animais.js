@@ -10,12 +10,29 @@ class AbrigoAnimais {
   }
 }
 
+ const BrinquedosEnum = {
+  RATO: "RATO",
+  BOLA: "BOLA",
+  LASER: "LASER",
+  CAIXA: "CAIXA",
+  NOVELO: "NOVELO",
+  SKATE: "SKATE"
+};
+
  class ExtratorBrinquedos {
   static extrair (brinquedosString){
     if(!brinquedosString) throw new Error("Brinquedo inválido")
+    const listaBrinquedos = brinquedosString.split(",")
+    for (const brinquedo of listaBrinquedos) {
+      if(!BrinquedosEnum[brinquedo]){
+        throw new Error("Brinquedo inválido")
+      }
+    }
   }
 }
 
 export { AbrigoAnimais as AbrigoAnimais, ExtratorBrinquedos };
+
+
 
 
