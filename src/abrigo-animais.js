@@ -10,5 +10,12 @@ class AbrigoAnimais {
   }
 }
 
-export { AbrigoAnimais as AbrigoAnimais };
+ class ExtratorBrinquedos {
+  static extrair (brinquedosString){
+    if(!brinquedosString) throw new Error("Brinquedo inválido")
+  }
+}
+
+export { AbrigoAnimais as AbrigoAnimais, ExtratorBrinquedos };
+
 
