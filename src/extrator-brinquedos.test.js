@@ -5,4 +5,9 @@ describe("Extrator de animais", () => {
     const brinquedoString = "";
     expect(() => ExtratorBrinquedos.extrair(brinquedoString)).toThrow("Brinquedo inválido");
   });
+
+  test("Deve rejeitar se o brinquedo for invalido", () => {
+    const brinquedoString = "RATO,Pião";
+    expect(() => ExtratorBrinquedos.extrair(brinquedoString)).toThrow("Brinquedo inválido");
+  });
 });
