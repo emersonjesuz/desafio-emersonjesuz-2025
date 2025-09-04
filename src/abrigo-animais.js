@@ -3,36 +3,32 @@ import { AnimaisMock } from "./animais-mock";
 class AbrigoAnimais {
   animaisDoAbrigo;
 
-  constructor(){
-    this.animaisDoAbrigo = AnimaisMock
+  constructor() {
+    this.animaisDoAbrigo = AnimaisMock;
   }
-  encontraPessoas(brinquedosPessoa1, brinquedosPessoa2, ordemAnimais) {
-  }
+  encontraPessoas(brinquedosPessoa1, brinquedosPessoa2, ordemAnimais) {}
 }
 
- const BrinquedosEnum = {
+const BrinquedosEnum = {
   RATO: "RATO",
   BOLA: "BOLA",
   LASER: "LASER",
   CAIXA: "CAIXA",
   NOVELO: "NOVELO",
-  SKATE: "SKATE"
+  SKATE: "SKATE",
 };
 
- class ExtratorBrinquedos {
-  static extrair (brinquedosString){
-    if(!brinquedosString) throw new Error("Brinquedo inválido")
-    const listaBrinquedos = brinquedosString.split(",")
+class ExtratorBrinquedos {
+  static extrair(brinquedosString) {
+    if (!brinquedosString) throw new Error("Brinquedo inválido");
+    const listaBrinquedos = brinquedosString.split(",");
+    if (listaBrinquedos.length <= 1) throw new Error("Brinquedo inválido");
     for (const brinquedo of listaBrinquedos) {
-      if(!BrinquedosEnum[brinquedo]){
-        throw new Error("Brinquedo inválido")
+      if (!BrinquedosEnum[brinquedo]) {
+        throw new Error("Brinquedo inválido");
       }
     }
   }
 }
 
 export { AbrigoAnimais as AbrigoAnimais, ExtratorBrinquedos };
-
-
-
-
