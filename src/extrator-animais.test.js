@@ -28,9 +28,9 @@ describe("Extrator de animais", () => {
     const animaisString = "Mimi,Fofo,Rex,Bola";
     const resultado = ExtratorAnimais.extrair(animaisString, animaisMock);
     expect(resultado.length).toBe(4);
-    expect(resultado[0]).toBe("Mimi");
-    expect(resultado[1]).toBe("Fofo");
-    expect(resultado[2]).toBe("Rex");
-    expect(resultado[3]).toBe("Bola");
+    expect(resultado[0]).toHaveProperty("nome", "Mimi");
+    expect(resultado[1]).toHaveProperty("nome", "Fofo");
+    expect(resultado[2]).toHaveProperty("nome", "Rex");
+    expect(resultado[3]).toHaveProperty("nome", "Bola");
   });
 });

@@ -8,17 +8,19 @@ export class ExtratorAnimais {
       throw new Error("Animal inválido");
     }
 
-    const animaisUnicos = new Set();
+    const animaisUnicos = new Map();
     for (const animal of listaAnimais) {
-      const eAnimalValido = animaisDoAbrigo.some((animalDoAbrigo) => animalDoAbrigo.nome === animal);
-      if (!eAnimalValido) {
+      const temAnimal = animaisDoAbrigo.find((animalDoAbrigo) => animalDoAbrigo.nome === animal);
+      if (!temAnimal) {
         throw new Error("Animal inválido");
       }
-      if (animaisUnicos.has(animal)) {
+      if (animaisUnicos.get(animal)) {
         throw new Error("Animal inválido");
       }
-      animaisUnicos.add(animal);
+      animaisUnicos.set(animal, temAnimal);
     }
-    return listaAnimais;
+    const animais = [];
+    animaisUnicos.forEach((value) => animais.push(value));
+    return animais;
   }
 }
