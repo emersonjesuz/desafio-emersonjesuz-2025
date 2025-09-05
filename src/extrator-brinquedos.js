@@ -9,7 +9,7 @@ const BrinquedosEnum = {
 
 export class ExtratorBrinquedos {
   static extrair(brinquedosString) {
-    if (!brinquedosString) {
+    if (!brinquedosString.trim()) {
       throw new Error("Brinquedo inválido");
     }
     const listaBrinquedos = brinquedosString.split(",");
