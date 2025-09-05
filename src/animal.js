@@ -23,4 +23,14 @@ export class Animal {
   validaBrinquedos(brinquedos) {
     if (!Array.isArray(brinquedos) || !brinquedos.length) throw new Error("Animal invalido");
   }
+
+  checarBrinquedoFavorito(brinquedos) {
+    let index = 0;
+    for (const brinquedo of brinquedos) {
+      if (brinquedo === this.brinquedos[index]) {
+        index++;
+      }
+      if (index === this.brinquedos.length) return true;
+    }
+  }
 }
