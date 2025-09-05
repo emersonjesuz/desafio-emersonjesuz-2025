@@ -1,4 +1,4 @@
-import { ExtratorBrinquedos } from "./abrigo-animais";
+import { ExtratorBrinquedos } from "./extrator-brinquedos";
 
 describe("Extrator de animais", () => {
   test("Deve rejeitar brinquedoString invalido", () => {
