@@ -7,6 +7,12 @@ describe("Abrigo de Animais", () => {
     expect(resultado.lista).toBeFalsy();
   });
 
+  test("Deve rejeitar brinquedos inválido", () => {
+    const resultado = new AbrigoAnimais().encontraPessoas("CAIXA,PIÃO", "RATO,BOLA", "Rex");
+    expect(resultado.erro).toBe("Brinquedo inválido");
+    expect(resultado.lista).toBeFalsy();
+  });
+
   test.skip("Deve encontrar pessoa para um animal", () => {
     const resultado = new AbrigoAnimais().encontraPessoas("RATO,BOLA", "RATO,NOVELO", "Rex,Fofo");
     expect(resultado.lista[0]).toBe("Fofo - abrigo");
