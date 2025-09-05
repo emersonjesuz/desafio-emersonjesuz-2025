@@ -7,7 +7,7 @@ describe("Extrator de animais", () => {
   });
 
   test("Deve rejeitar se o brinquedo for invalido", () => {
-    const brinquedoString = "RATO,Pião";
+    const brinquedoString = "RATO,PIÃO";
     expect(() => ExtratorBrinquedos.extrair(brinquedoString)).toThrow("Brinquedo inválido");
   });
 
@@ -19,5 +19,15 @@ describe("Extrator de animais", () => {
   test("Deve rejeitar brinquedos duplicados", () => {
     const brinquedoString = "BOLA,BOLA";
     expect(() => ExtratorBrinquedos.extrair(brinquedoString)).toThrow("Brinquedo inválido");
+  });
+
+  test("Deve retornar brinquedos validos", () => {
+    const brinquedoString = "BOLA,RATO,LASER";
+    const resposta = ExtratorBrinquedos.extrair(brinquedoString);
+    expect(resposta.length).toBe(3);
+    expect(resposta[0]).toBe("BOLA");
+    expect(resposta[1]).toBe("RATO");
+    expect(resposta[2]).toBe("LASER");
+    expect(() => resposta).not.toThrow();
   });
 });
