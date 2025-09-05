@@ -38,6 +38,7 @@ class ExtratorAnimais {
       }
       animaisUnicos.add(animal);
     }
+    return listaAnimais;
   }
 }
 
