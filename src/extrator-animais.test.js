@@ -9,6 +9,11 @@ describe("Extrator de animais", () => {
     expect(() => ExtratorAnimais.extrair(animaisString, animaisMock)).toThrow("Animal inválido");
   });
 
+  test("Deve rejeitar se lista de animal for incompleta", () => {
+    const animaisString = "Mimi";
+    expect(() => ExtratorAnimais.extrair(animaisString, animaisMock)).toThrow("Animal inválido");
+  });
+
   test("Deve rejeitar se animal for invalido", () => {
     const animaisString = "kaka,Mimi";
     expect(() => ExtratorAnimais.extrair(animaisString, animaisMock)).toThrow("Animal inválido");
