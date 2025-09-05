@@ -31,6 +31,12 @@ describe("Abrigo de Animais", () => {
     expect(resultado.lista).toBeFalsy();
   });
 
+  test("Deve rejeitar animais duplicado", () => {
+    const resultado = new AbrigoAnimais().encontraPessoas("CAIXA,RATO", "RATO,BOLA", "Mimi,Fofo,Rex,Bola,Mimi");
+    expect(resultado.erro).toBe("Animal inválido");
+    expect(resultado.lista).toBeFalsy();
+  });
+
   test.skip("Deve encontrar pessoa para um animal", () => {
     const resultado = new AbrigoAnimais().encontraPessoas("RATO,BOLA", "RATO,NOVELO", "Rex,Fofo");
     expect(resultado.lista[0]).toBe("Fofo - abrigo");
