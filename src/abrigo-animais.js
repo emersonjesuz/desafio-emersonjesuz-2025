@@ -28,12 +28,12 @@ class ExtratorBrinquedos {
       if (!BrinquedosEnum[brinquedo]) {
         throw new Error("Brinquedo inválido");
       }
-
       if (brinquedosUnicos.has(brinquedo)) {
         throw new Error("Brinquedo inválido");
       }
       brinquedosUnicos.add(brinquedo);
     }
+    return listaBrinquedos;
   }
 }
 
