@@ -1,12 +1,6 @@
 import { AbrigoAnimais } from "./abrigo-animais";
 
 describe("Abrigo de Animais", () => {
-  test("Deve rejeitar animal inválido", () => {
-    const resultado = new AbrigoAnimais().encontraPessoas("CAIXA,RATO", "RATO,BOLA", "Lulu");
-    expect(resultado.erro).toBe("Animal inválido");
-    expect(resultado.lista).toBeFalsy();
-  });
-
   test("Deve rejeitar parâmetros brinquedos vazio", () => {
     const resultado = new AbrigoAnimais().encontraPessoas("CAIXA,PIÃO", "", "Rex");
     expect(resultado.erro).toBe("Brinquedo inválido");
@@ -22,6 +16,18 @@ describe("Abrigo de Animais", () => {
   test("Deve rejeitar brinquedos duplicados", () => {
     const resultado = new AbrigoAnimais().encontraPessoas("CAIXA,CAIXA", "RATO,BOLA", "Rex");
     expect(resultado.erro).toBe("Brinquedo inválido");
+    expect(resultado.lista).toBeFalsy();
+  });
+
+  test("Deve rejeitar animal inválido", () => {
+    const resultado = new AbrigoAnimais().encontraPessoas("CAIXA,RATO", "RATO,BOLA", "Lulu");
+    expect(resultado.erro).toBe("Animal inválido");
+    expect(resultado.lista).toBeFalsy();
+  });
+
+  test("Deve rejeitar parâmetro de animais vazio", () => {
+    const resultado = new AbrigoAnimais().encontraPessoas("CAIXA,RATO", "RATO,BOLA", "");
+    expect(resultado.erro).toBe("Animal inválido");
     expect(resultado.lista).toBeFalsy();
   });
 
