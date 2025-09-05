@@ -18,4 +18,11 @@ describe("Animal", () => {
     expect(() => new Animal("Rex", "cão", "")).toThrow("Animal invalido");
     expect(() => new Animal("Rex", "cão", [])).toThrow("Animal invalido");
   });
+
+  test("Deve retorna um verdadeiro se o metodo checarBrinquedoFavorito receber uma lista valida", () => {
+    const animal = new Animal("Rex", "cão", ["RATO", "BOLA"]);
+    const brinquedos = ["RATO", "SKATE", "BOLA"];
+    const resultado = animal.checarBrinquedoFavorito(brinquedos);
+    expect(resultado).toBe(true);
+  });
 });
