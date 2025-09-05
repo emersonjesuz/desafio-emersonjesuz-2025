@@ -12,7 +12,7 @@ class AbrigoAnimais {
     try {
       ExtratorBrinquedos.extrair(brinquedosPessoa1);
       ExtratorBrinquedos.extrair(brinquedosPessoa2);
-      ExtratorAnimais.extrair(ordemAnimais);
+      ExtratorAnimais.extrair(ordemAnimais, this.animaisDoAbrigo);
     } catch (error) {
       return { erro: error.message };
     }
@@ -28,6 +28,8 @@ class ExtratorAnimais {
     if (listaAnimais.length <= 1) {
       throw new Error("Animal inválido");
     }
+    console.log(listaAnimais);
+
     const animaisUnicos = new Set();
     for (const animal of listaAnimais) {
       const eAnimalValido = animaisDoAbrigo.some((animalDoAbrigo) => animalDoAbrigo.nome === animal);
