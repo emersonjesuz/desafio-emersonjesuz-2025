@@ -1,4 +1,5 @@
 import { AnimaisMock } from "./animais-mock";
+import { ExtratorAnimais } from "./extrator-animais";
 import { ExtratorBrinquedos } from "./extrator-brinquedos";
 
 class AbrigoAnimais {
@@ -19,30 +20,4 @@ class AbrigoAnimais {
   }
 }
 
-class ExtratorAnimais {
-  static extrair(animaisString, animaisDoAbrigo) {
-    if (!animaisString.trim()) {
-      throw new Error("Animal inválido");
-    }
-    const listaAnimais = animaisString.split(",");
-    if (listaAnimais.length <= 1) {
-      throw new Error("Animal inválido");
-    }
-    console.log(listaAnimais);
-
-    const animaisUnicos = new Set();
-    for (const animal of listaAnimais) {
-      const eAnimalValido = animaisDoAbrigo.some((animalDoAbrigo) => animalDoAbrigo.nome === animal);
-      if (!eAnimalValido) {
-        throw new Error("Animal inválido");
-      }
-      if (animaisUnicos.has(animal)) {
-        throw new Error("Animal inválido");
-      }
-      animaisUnicos.add(animal);
-    }
-    return listaAnimais;
-  }
-}
-
-export { AbrigoAnimais as AbrigoAnimais, ExtratorAnimais };
+export { AbrigoAnimais as AbrigoAnimais };

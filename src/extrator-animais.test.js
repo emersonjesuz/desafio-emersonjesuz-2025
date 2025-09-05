@@ -1,4 +1,4 @@
-import { ExtratorAnimais } from "./abrigo-animais";
+import { ExtratorAnimais } from "./extrator-animais";
 import { AnimaisMock } from "./animais-mock";
 
 const animaisMock = [...AnimaisMock];
