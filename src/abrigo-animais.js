@@ -18,4 +18,12 @@ class AbrigoAnimais {
   }
 }
 
-export { AbrigoAnimais as AbrigoAnimais };
+class ExtratorAnimais {
+  static extrair(animaisString, animaisDoAbrigo) {
+    if (!animaisString.trim()) {
+      throw new Error("Animal inválido");
+    }
+  }
+}
+
+export { AbrigoAnimais as AbrigoAnimais, ExtratorAnimais };
