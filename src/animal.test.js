@@ -9,4 +9,8 @@ describe("Animal", () => {
   test("Deve rejeitar um animal com nome invalido", () => {
     expect(() => new Animal("", "cão", ["RATO", "BOLA"])).toThrow("Animal invalido");
   });
+
+  test("Deve rejeitar um animal com especie invalido", () => {
+    expect(() => new Animal("Rex", "", ["RATO", "BOLA"])).toThrow("Animal invalido");
+  });
 });
