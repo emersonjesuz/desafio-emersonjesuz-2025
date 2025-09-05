@@ -13,4 +13,9 @@ describe("Extrator de animais", () => {
     const animaisString = "kaka,Mimi";
     expect(() => ExtratorAnimais.extrair(animaisString, animaisMock)).toThrow("Animal inválido");
   });
+
+  test("Deve rejeitar se animal for duplicado", () => {
+    const animaisString = "Mimi,Mimi";
+    expect(() => ExtratorAnimais.extrair(animaisString, animaisMock)).toThrow("Animal inválido");
+  });
 });
