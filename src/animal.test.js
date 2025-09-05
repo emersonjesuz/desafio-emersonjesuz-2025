@@ -5,4 +5,8 @@ describe("Animal", () => {
     const animal = new Animal("Rex", "cão", ["RATO", "BOLA"]);
     expect(animal).toEqual({ nome: "Rex", especie: "cão", brinquedos: ["RATO", "BOLA"] });
   });
+
+  test("Deve rejeitar um animal com nome invalido", () => {
+    expect(() => new Animal("", "cão", ["RATO", "BOLA"])).toThrow("Animal invalido");
+  });
 });
