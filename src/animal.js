@@ -32,5 +32,6 @@ export class Animal {
       }
       if (index === this.brinquedos.length) return true;
     }
+    return false;
   }
 }
