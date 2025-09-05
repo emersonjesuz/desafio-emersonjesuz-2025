@@ -24,11 +24,16 @@ class ExtratorAnimais {
       throw new Error("Animal inválido");
     }
     const listaAnimais = animaisString.split(",");
+    const animaisUnicos = new Set();
     for (const animal of listaAnimais) {
       const eAnimalValido = animaisDoAbrigo.some((animalDoAbrigo) => animalDoAbrigo.nome === animal);
       if (!eAnimalValido) {
         throw new Error("Animal inválido");
       }
+      if (animaisUnicos.has(animal)) {
+        throw new Error("Animal inválido");
+      }
+      animaisUnicos.add(animal);
     }
   }
 }
