@@ -12,6 +12,7 @@ class AbrigoAnimais {
     try {
       ExtratorBrinquedos.extrair(brinquedosPessoa1);
       ExtratorBrinquedos.extrair(brinquedosPessoa2);
+      ExtratorAnimais.extrair(ordemAnimais);
     } catch (error) {
       return { erro: error.message };
     }
