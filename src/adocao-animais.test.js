@@ -1,3 +1,4 @@
+import { Animal } from "./animal";
 import { AdocaoAnimais } from "./adocao-animais";
 import { AnimaisMock } from "./animais-mock";
 
@@ -10,10 +11,21 @@ describe("Adoção de animais", () => {
   test("Deve encontrar pessoa para um animal", () => {
     const brinquedosPessoa1 = ["RATO", "BOLA"];
     const brinquedosPessoa2 = ["RATO", "NOVELO"];
-    const animais = ["Rex", "Fofo"];
+    const animais = [new Animal("Fofo", "gato", ["BOLA", "RATO", "LASER"]), new Animal("Rex", "cão", ["RATO", "BOLA"])];
     const resultado = makeAdocaoAnimais().executar(brinquedosPessoa1, brinquedosPessoa2, animais);
     expect(resultado.lista[0]).toBe("Fofo - abrigo");
     expect(resultado.lista[1]).toBe("Rex - pessoa 1");
+    expect(resultado.lista.length).toBe(2);
+    expect(resultado.erro).toBeFalsy();
+  });
+
+  test("Deve permanecer todos animais no abrigo", () => {
+    const brinquedosPessoa1 = ["RATO", "NOVELO"];
+    const brinquedosPessoa2 = ["RATO", "NOVELO"];
+    const animais = [new Animal("Fofo", "gato", ["BOLA", "RATO", "LASER"]), new Animal("Rex", "cão", ["RATO", "BOLA"])];
+    const resultado = makeAdocaoAnimais().executar(brinquedosPessoa1, brinquedosPessoa2, animais);
+    expect(resultado.lista[0]).toBe("Fofo - abrigo");
+    expect(resultado.lista[1]).toBe("Rex - abrigo");
     expect(resultado.lista.length).toBe(2);
     expect(resultado.erro).toBeFalsy();
   });
