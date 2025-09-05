@@ -1,10 +1,11 @@
-export const AnimaisMock = [
-  { nome: "Rex", especie: "cão", brinquedos: ["RATO", "BOLA"] },
-  { nome: "Mimi", especie: "gato", brinquedos: ["BOLA", "LASER"] },
-  { nome: "Fofo", especie: "gato", brinquedos: ["BOLA", "RATO", "LASER"] },
-  { nome: "Zero", especie: "gato", brinquedos: ["RATO", "BOLA"] },
-  { nome: "Bola", especie: "cão", brinquedos: ["CAIXA", "NOVELO"] },
-  { nome: "Bebe", especie: "cão", brinquedos: ["LASER", "RATO", "BOLA"] },
-  { nome: "Loco", especie: "jabuti", brinquedos: ["SKATE", "RATO"] }
-];
+import { Animal } from "./animal";
 
+export const AnimaisMock = [
+  new Animal("Rex", "cão", ["RATO", "BOLA"]),
+  new Animal("Mimi", "gato", ["BOLA", "LASER"]),
+  new Animal("Fofo", "gato", ["BOLA", "RATO", "LASER"]),
+  new Animal("Zero", "gato", ["RATO", "BOLA"]),
+  new Animal("Bola", "cão", ["CAIXA", "NOVELO"]),
+  new Animal("Bebe", "cão", ["LASER", "RATO", "BOLA"]),
+  new Animal("Loco", "jabuti", ["SKATE", "RATO"]),
+];
