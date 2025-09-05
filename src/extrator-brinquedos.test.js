@@ -23,11 +23,11 @@ describe("Extrator de animais", () => {
 
   test("Deve retornar brinquedos validos", () => {
     const brinquedoString = "BOLA,RATO,LASER";
-    const resposta = ExtratorBrinquedos.extrair(brinquedoString);
-    expect(resposta.length).toBe(3);
-    expect(resposta[0]).toBe("BOLA");
-    expect(resposta[1]).toBe("RATO");
-    expect(resposta[2]).toBe("LASER");
-    expect(() => resposta).not.toThrow();
+    const resultado = ExtratorBrinquedos.extrair(brinquedoString);
+    expect(resultado.length).toBe(3);
+    expect(resultado[0]).toBe("BOLA");
+    expect(resultado[1]).toBe("RATO");
+    expect(resultado[2]).toBe("LASER");
+    expect(() => resultado).not.toThrow();
   });
 });
