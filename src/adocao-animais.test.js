@@ -40,11 +40,29 @@ describe("Adoção de animais", () => {
     expect(resultado.lista.length).toBe(2);
     expect(resultado.erro).toBeFalsy();
   });
+
+  test("Deve impedir que uma pessoa leve mais de 3 animais", () => {
+    const brinquedosPessoa1 = ["SKATE", "RATO", "BOLA", "LASER", "CAIXA", "NOVELO"];
+    const brinquedosPessoa2 = ["BOLA", "RATO"];
+    const animais = [
+      new Animal("Bola", "cão", ["CAIXA", "NOVELO"]),
+      new Animal("Bebe", "cão", ["RATO", "BOLA", "LASER"]),
+      new Animal("Loco", "jabuti", ["SKATE", "RATO"]),
+      new Animal("Rex", "cão", ["RATO", "BOLA"]),
+    ];
+    const resultado = makeAdocaoAnimais().executar(brinquedosPessoa1, brinquedosPessoa2, animais);
+    expect(resultado.lista[0]).toBe("Bola - pessoa 1");
+    expect(resultado.lista[1]).toBe("Bebe - pessoa 1");
+    expect(resultado.lista[2]).toBe("Loco - pessoa 1");
+    expect(resultado.lista[3]).toBe("Rex - abrigo");
+    expect(resultado.lista.length).toBe(4);
+    expect(resultado.erro).toBeFalsy();
+  });
 });
 
-// O animal vai para a pessoa que mostrar todos seus brinquedos favoritos na ordem desejada
-// Uma pessoa pode intercalar brinquedos que o animal queira ou não, desde que estejam na ordem desejada
+// O animal vai para a pessoa que mostrar todos seus brinquedos favoritos na ordem desejada - ok
+// Uma pessoa pode intercalar brinquedos que o animal queira ou não, desde que estejam na ordem desejada - ok
 // Gatos não dividem seus brinquedos
-// Se ambas as pessoas tiverem condições de adoção, ninguém fica com o animal (tadinho)
+// Se ambas as pessoas tiverem condições de adoção, ninguém fica com o animal (tadinho) - ok
 // Uma pessoa não pode levar mais de três animais para casa
 // Loco não se importa com a ordem dos seus brinquedos desde que tenha outro animal como companhia
