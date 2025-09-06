@@ -2,6 +2,7 @@ export class Animal {
   nome;
   especie;
   brinquedos;
+  temBrinquedosSequencia;
 
   constructor(nome, especie, brinquedos) {
     this.validaNome(nome);
@@ -10,6 +11,7 @@ export class Animal {
     this.nome = nome;
     this.especie = especie;
     this.brinquedos = brinquedos;
+    this.temBrinquedosSequencia = false;
   }
 
   validaNome(nome) {
@@ -25,7 +27,11 @@ export class Animal {
   }
 
   checarBrinquedoFavorito(brinquedos) {
-    return this.nome === "Loco" ? this.separarBrinquedosDoLoco(brinquedos) : this.separarBrinquedos(brinquedos);
+    this.temBrinquedosSequencia = this.separarBrinquedos(brinquedos);
+    if (this.nome === "Loco") {
+      return this.separarBrinquedosDoLoco(brinquedos);
+    }
+    return this.temBrinquedosSequencia;
   }
   separarBrinquedos(brinquedos) {
     let index = 0;
