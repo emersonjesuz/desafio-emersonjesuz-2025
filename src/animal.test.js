@@ -33,6 +33,13 @@ describe("Animal", () => {
     expect(resultado).toBe(false);
   });
 
+  test("Deve retorna um verdadeiro se o metodo checarBrinquedoFavorito receber uma lista valida de brinquedos fora de ordem e o animal for o 'Loco'", () => {
+    const animal = new Animal("Loco", "jabuti", ["SKATE", "RATO"]);
+    const brinquedos = ["BOLA", "RATO", "SKATE"];
+    const resultado = animal.checarBrinquedoFavorito(brinquedos);
+    expect(resultado).toBe(true);
+  });
+
   test("Deve retorna um verdadeiro se o metodo separarBrinquedos receber uma lista valida", () => {
     const animal = new Animal("Rex", "cão", ["RATO", "BOLA"]);
     const brinquedos = ["RATO", "SKATE", "BOLA"];
