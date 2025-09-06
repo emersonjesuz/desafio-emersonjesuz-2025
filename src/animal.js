@@ -38,6 +38,6 @@ export class Animal {
     return false;
   }
   separarBrinquedosDoLoco(brinquedos) {
-    return this.brinquedos.some((brinquedo) => brinquedos.includes(brinquedo));
+    return this.brinquedos.every((brinquedo) => brinquedos.includes(brinquedo));
   }
 }
