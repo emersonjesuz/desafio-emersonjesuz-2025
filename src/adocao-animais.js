@@ -19,16 +19,7 @@ export class AdocaoAnimais {
           this.pessoaDoAnimalLoco = vaiPessoa1 ? "pessoa 1" : "pessoa 2";
         }
 
-        if (vaiPessoa1 && this.contaAnimaisPessoa1 < 3) {
-          this.animaisJaTratados.push({ status: "pessoa 1", ...animal });
-          this.contaAnimaisPessoa1++;
-          continue;
-        }
-        if (vaiPessoa2 && this.contaAnimaisPessoa2 < 3) {
-          this.animaisJaTratados.push({ status: "pessoa 2", ...animal });
-          this.contaAnimaisPessoa2++;
-          continue;
-        }
+        if (this.registrarAdocao(vaiPessoa1, animal)) continue;
       }
       this.animaisJaTratados.push({ status: "abrigo", ...animal });
     }
@@ -60,5 +51,15 @@ export class AdocaoAnimais {
         return animal;
       });
     }
+  }
+  registrarAdocao(pessoa1, animal) {
+    const pessoa = pessoa1 ? "pessoa 1" : "pessoa 2";
+    const aindaPodeAdotar = pessoa1 ? this.contaAnimaisPessoa1 < 3 : this.contaAnimaisPessoa2 < 3;
+    if (aindaPodeAdotar) {
+      this.animaisJaTratados.push({ status: pessoa, ...animal });
+      pessoa1 ? this.contaAnimaisPessoa1++ : this.contaAnimaisPessoa2++;
+      return true;
+    }
+    return false;
   }
 }
