@@ -46,4 +46,11 @@ describe("Animal", () => {
     const resultado = animal.separarBrinquedos(brinquedos);
     expect(resultado).toBe(false);
   });
+
+  test("Deve retorna um verdadeiro se o metodo separarBrinquedosDoLoco receber uma lista que tenha todos os brinquedos independente da ordem", () => {
+    const animal = new Animal("Loco", "jabuti", ["SKATE", "RATO"]);
+    const brinquedos = ["BOLA", "RATO", "SKATE"];
+    const resultado = animal.separarBrinquedosDoLoco(brinquedos);
+    expect(resultado).toBe(true);
+  });
 });
