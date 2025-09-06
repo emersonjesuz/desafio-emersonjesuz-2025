@@ -5,7 +5,7 @@ export class AdocaoAnimais {
   contaAnimaisPessoa2 = 0;
   pessoaDoAnimalLoco = "";
 
-  executar(brinquedosPessoa1, brinquedosPessoa2, animais) {
+  aplicar(brinquedosPessoa1, brinquedosPessoa2, animais) {
     for (const animal of animais) {
       const vaiPessoa1 = animal.checarBrinquedoFavorito(brinquedosPessoa1);
       const vaiPessoa2 = animal.checarBrinquedoFavorito(brinquedosPessoa2);

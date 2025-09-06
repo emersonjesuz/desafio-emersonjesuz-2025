@@ -16,7 +16,7 @@ class AbrigoAnimais {
       const listaBrinquedosPessoa1 = ExtratorBrinquedos.extrair(brinquedosPessoa1);
       const listaBrinquedosPessoa2 = ExtratorBrinquedos.extrair(brinquedosPessoa2);
       const animais = ExtratorAnimais.extrair(ordemAnimais, this.animaisDoAbrigo);
-      return this.adocaoAnimais.executar(listaBrinquedosPessoa1, listaBrinquedosPessoa2, animais);
+      return this.adocaoAnimais.aplicar(listaBrinquedosPessoa1, listaBrinquedosPessoa2, animais);
     } catch (error) {
       return { erro: error.message };
     }
