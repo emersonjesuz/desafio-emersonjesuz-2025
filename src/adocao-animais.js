@@ -1,10 +1,6 @@
 export class AdocaoAnimais {
   animaisJaTratados = [];
-  animaisDoAbrigo;
 
-  constructor(animaisDoAbrigo) {
-    this.animaisDoAbrigo = animaisDoAbrigo;
-  }
   executar(brinquedosPessoa1, brinquedosPessoa2, animais) {
     let countAnimaisPessoa1 = 0;
     let countAnimaisPessoa2 = 0;
