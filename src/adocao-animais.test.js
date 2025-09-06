@@ -51,8 +51,8 @@ describe("Adoção de animais", () => {
       new Animal("Rex", "cão", ["RATO", "BOLA"]),
     ];
     const resultado = makeAdocaoAnimais().executar(brinquedosPessoa1, brinquedosPessoa2, animais);
-    expect(resultado.lista[0]).toBe("Bola - pessoa 1");
-    expect(resultado.lista[1]).toBe("Bebe - pessoa 1");
+    expect(resultado.lista[0]).toBe("Bebe - pessoa 1");
+    expect(resultado.lista[1]).toBe("Bola - pessoa 1");
     expect(resultado.lista[2]).toBe("Loco - pessoa 1");
     expect(resultado.lista[3]).toBe("Rex - abrigo");
     expect(resultado.lista.length).toBe(4);
@@ -68,8 +68,8 @@ describe("Adoção de animais", () => {
       new Animal("Zero", "gato", ["CAIXA", "NOVELO"]),
     ];
     const resultado = makeAdocaoAnimais().executar(brinquedosPessoa1, brinquedosPessoa2, animais);
-    expect(resultado.lista[0]).toBe("Mimi - pessoa 1");
-    expect(resultado.lista[1]).toBe("Fofo - abrigo");
+    expect(resultado.lista[0]).toBe("Fofo - abrigo");
+    expect(resultado.lista[1]).toBe("Mimi - pessoa 1");
     expect(resultado.lista[2]).toBe("Zero - pessoa 2");
     expect(resultado.lista.length).toBe(3);
     expect(resultado.erro).toBeFalsy();
@@ -80,8 +80,8 @@ describe("Adoção de animais", () => {
     const brinquedosPessoa2 = ["CAIXA", "NOVELO"];
     const animais = [new Animal("Mimi", "gato", ["BOLA", "LASER"]), new Animal("Loco", "jabuti", ["SKATE", "RATO"])];
     const resultado = makeAdocaoAnimais().executar(brinquedosPessoa1, brinquedosPessoa2, animais);
-    expect(resultado.lista[0]).toBe("Mimi - abrigo");
-    expect(resultado.lista[1]).toBe("Loco - abrigo");
+    expect(resultado.lista[0]).toBe("Loco - abrigo");
+    expect(resultado.lista[1]).toBe("Mimi - abrigo");
     expect(resultado.lista.length).toBe(2);
     expect(resultado.erro).toBeFalsy();
   });
@@ -91,8 +91,8 @@ describe("Adoção de animais", () => {
     const brinquedosPessoa2 = ["CAIXA", "NOVELO"];
     const animais = [new Animal("Mimi", "gato", ["BOLA", "LASER"]), new Animal("Loco", "jabuti", ["SKATE", "RATO"])];
     const resultado = makeAdocaoAnimais().executar(brinquedosPessoa1, brinquedosPessoa2, animais);
-    expect(resultado.lista[0]).toBe("Mimi - pessoa 1");
-    expect(resultado.lista[1]).toBe("Loco - pessoa 1");
+    expect(resultado.lista[0]).toBe("Loco - pessoa 1");
+    expect(resultado.lista[1]).toBe("Mimi - pessoa 1");
     expect(resultado.lista.length).toBe(2);
     expect(resultado.erro).toBeFalsy();
   });

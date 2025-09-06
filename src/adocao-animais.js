@@ -53,6 +53,7 @@ export class AdocaoAnimais {
       }
     }
 
+    this.animaisJaTratados = this.animaisJaTratados.sort((a, b) => a.nome.localeCompare(b.nome));
     return { lista: this.animaisJaTratados.map((animal) => `${animal.nome} - ${animal.status}`) };
   }
 }
