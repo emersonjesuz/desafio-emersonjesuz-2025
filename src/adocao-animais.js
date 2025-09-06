@@ -36,15 +36,21 @@ export class AdocaoAnimais {
       this.animaisJaTratados.push({ status: "abrigo", ...animal });
     }
 
-    if (pessoaDoAnimalLoco === "pessoa 1") {
-      if (countAnimaisPessoa1 <= 1) {
-        this.animaisJaTratados = this.animaisJaTratados.map((animal) => {
-          if (animal.nome === "Loco" && !animal.temBrinquedosSequencia) {
-            return { ...animal, status: "abrigo" };
-          }
-          return animal;
-        });
-      }
+    if (pessoaDoAnimalLoco === "pessoa 1" && countAnimaisPessoa1 <= 1) {
+      this.animaisJaTratados = this.animaisJaTratados.map((animal) => {
+        if (animal.nome === "Loco" && !animal.temBrinquedosSequencia) {
+          return { ...animal, status: "abrigo" };
+        }
+        return animal;
+      });
+    }
+    if (pessoaDoAnimalLoco === "pessoa 2" && countAnimaisPessoa2 <= 1) {
+      this.animaisJaTratados = this.animaisJaTratados.map((animal) => {
+        if (animal.nome === "Loco" && !animal.temBrinquedosSequencia) {
+          return { ...animal, status: "abrigo" };
+        }
+        return animal;
+      });
     }
 
     this.animaisJaTratados = this.animaisJaTratados.sort((a, b) => a.nome.localeCompare(b.nome));
