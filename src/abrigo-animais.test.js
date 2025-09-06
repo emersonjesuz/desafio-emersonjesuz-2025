@@ -37,7 +37,7 @@ describe("Abrigo de Animais", () => {
     expect(resultado.lista).toBeFalsy();
   });
 
-  test.skip("Deve encontrar pessoa para um animal", () => {
+  test("Deve encontrar pessoa para um animal", () => {
     const resultado = new AbrigoAnimais().encontraPessoas("RATO,BOLA", "RATO,NOVELO", "Rex,Fofo");
     expect(resultado.lista[0]).toBe("Fofo - abrigo");
     expect(resultado.lista[1]).toBe("Rex - pessoa 1");
