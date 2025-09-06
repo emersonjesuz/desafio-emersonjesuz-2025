@@ -74,6 +74,17 @@ describe("Adoção de animais", () => {
     expect(resultado.lista.length).toBe(3);
     expect(resultado.erro).toBeFalsy();
   });
+
+  test("Deve garantir permanecer no abrigo se 'Loco' tiver a sequencia de brinquedos fora da ordem e adotado sozinho", () => {
+    const brinquedosPessoa1 = ["BOLA", "RATO", "SKATE", "CAIXA"];
+    const brinquedosPessoa2 = ["CAIXA", "NOVELO"];
+    const animais = [new Animal("Mimi", "gato", ["BOLA", "LASER"]), new Animal("Loco", "jabuti", ["SKATE", "RATO"])];
+    const resultado = makeAdocaoAnimais().executar(brinquedosPessoa1, brinquedosPessoa2, animais);
+    expect(resultado.lista[0]).toBe("Mimi - abrigo");
+    expect(resultado.lista[1]).toBe("Loco - abrigo");
+    expect(resultado.lista.length).toBe(2);
+    expect(resultado.erro).toBeFalsy();
+  });
 });
 
 // O animal vai para a pessoa que mostrar todos seus brinquedos favoritos na ordem desejada - ok
