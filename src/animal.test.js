@@ -53,4 +53,11 @@ describe("Animal", () => {
     const resultado = animal.separarBrinquedosDoLoco(brinquedos);
     expect(resultado).toBe(true);
   });
+
+  test("Deve retorna um falso se o metodo separarBrinquedosDoLoco receber uma lista que não tenha todos os brinquedos", () => {
+    const animal = new Animal("Loco", "jabuti", ["SKATE", "RATO"]);
+    const brinquedos = ["BOLA", "RATO"];
+    const resultado = animal.separarBrinquedosDoLoco(brinquedos);
+    expect(resultado).toBe(false);
+  });
 });
