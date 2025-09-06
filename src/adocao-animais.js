@@ -14,25 +14,21 @@ export class AdocaoAnimais {
       const ambosNaoPodem = !vaiPessoa1 && !vaiPessoa2;
       const ambosPodem = vaiPessoa1 && vaiPessoa2;
       if (ambosNaoPodem || ambosPodem) {
-        animaisJaTratados.push({ temPessoa: false, pessoa: "0", ...animal });
+        animaisJaTratados.push({ status: "abrigo", ...animal });
         continue;
       }
       if (vaiPessoa1 && countAnimaisPessoa1 < 3) {
-        animaisJaTratados.push({ temPessoa: true, pessoa: "1", ...animal });
+        animaisJaTratados.push({ status: "pessoa 1", ...animal });
         countAnimaisPessoa1++;
         continue;
       }
       if (vaiPessoa2 && countAnimaisPessoa2 < 3) {
-        animaisJaTratados.push({ temPessoa: true, pessoa: "2", ...animal });
+        animaisJaTratados.push({ status: "pessoa 2", ...animal });
         continue;
       }
-      animaisJaTratados.push({ temPessoa: false, pessoa: "0", ...animal });
+      animaisJaTratados.push({ status: "abrigo", ...animal });
     }
 
-    const lista = animaisJaTratados.map((animal) => {
-      if (!animal.temPessoa) return `${animal.nome} - abrigo`;
-      return `${animal.nome} - pessoa ${animal.pessoa}`;
-    });
-    return { lista };
+    return { lista: animaisJaTratados.map((animal) => `${animal.nome} - ${animal.status}`) };
   }
 }
