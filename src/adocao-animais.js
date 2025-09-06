@@ -11,19 +11,13 @@ export class AdocaoAnimais {
       const vaiPessoa2 = animal.checarBrinquedoFavorito(brinquedosPessoa2);
       const ambosNaoPodem = !vaiPessoa1 && !vaiPessoa2;
       const ambosPodem = vaiPessoa1 && vaiPessoa2;
-
       if (!ambosNaoPodem && !ambosPodem) {
         if (!this.verificarAdocaoDeGatos(animal)) continue;
-
-        if (animal.nome === "Loco") {
-          this.pessoaDoAnimalLoco = vaiPessoa1 ? "pessoa 1" : "pessoa 2";
-        }
-
+        if (animal.nome === "Loco") this.pessoaDoAnimalLoco = vaiPessoa1 ? "pessoa 1" : "pessoa 2";
         if (this.registrarAdocao(vaiPessoa1, animal)) continue;
       }
       this.animaisJaTratados.push({ status: "abrigo", ...animal });
     }
-
     this.verificarAdocaoDoLoco();
     this.animaisJaTratados = this.animaisJaTratados.sort((a, b) => a.nome.localeCompare(b.nome));
     return { lista: this.animaisJaTratados.map((animal) => `${animal.nome} - ${animal.status}`) };
