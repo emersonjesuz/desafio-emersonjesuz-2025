@@ -3,7 +3,6 @@ export class AdocaoAnimais {
   brinquedosDosGatos = [];
   countAnimaisPessoa1 = 0;
   countAnimaisPessoa2 = 0;
-
   pessoaDoAnimalLoco = "";
 
   executar(brinquedosPessoa1, brinquedosPessoa2, animais) {
@@ -13,26 +12,23 @@ export class AdocaoAnimais {
       const ambosNaoPodem = !vaiPessoa1 && !vaiPessoa2;
       const ambosPodem = vaiPessoa1 && vaiPessoa2;
 
-      if (ambosNaoPodem || ambosPodem) {
-        this.animaisJaTratados.push({ status: "abrigo", ...animal });
-        continue;
-      }
+      if (!ambosNaoPodem && !ambosPodem) {
+        if (!this.verificarAdocaoDeGatos(animal)) continue;
 
-      if (!this.verificarAdocaoDeGatos(animal)) continue;
+        if (animal.nome === "Loco") {
+          this.pessoaDoAnimalLoco = vaiPessoa1 ? "pessoa 1" : "pessoa 2";
+        }
 
-      if (animal.nome === "Loco") {
-        this.pessoaDoAnimalLoco = vaiPessoa1 ? "pessoa 1" : "pessoa 2";
-      }
-
-      if (vaiPessoa1 && this.countAnimaisPessoa1 < 3) {
-        this.animaisJaTratados.push({ status: "pessoa 1", ...animal });
-        this.countAnimaisPessoa1++;
-        continue;
-      }
-      if (vaiPessoa2 && this.countAnimaisPessoa2 < 3) {
-        this.animaisJaTratados.push({ status: "pessoa 2", ...animal });
-        this.countAnimaisPessoa2++;
-        continue;
+        if (vaiPessoa1 && this.countAnimaisPessoa1 < 3) {
+          this.animaisJaTratados.push({ status: "pessoa 1", ...animal });
+          this.countAnimaisPessoa1++;
+          continue;
+        }
+        if (vaiPessoa2 && this.countAnimaisPessoa2 < 3) {
+          this.animaisJaTratados.push({ status: "pessoa 2", ...animal });
+          this.countAnimaisPessoa2++;
+          continue;
+        }
       }
       this.animaisJaTratados.push({ status: "abrigo", ...animal });
     }
