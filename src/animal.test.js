@@ -32,4 +32,18 @@ describe("Animal", () => {
     const resultado = animal.checarBrinquedoFavorito(brinquedos);
     expect(resultado).toBe(false);
   });
+
+  test("Deve retorna um verdadeiro se o metodo separarBrinquedos receber uma lista valida", () => {
+    const animal = new Animal("Rex", "cão", ["RATO", "BOLA"]);
+    const brinquedos = ["RATO", "SKATE", "BOLA"];
+    const resultado = animal.separarBrinquedos(brinquedos);
+    expect(resultado).toBe(true);
+  });
+
+  test("Deve retorna um falso se o metodo separarBrinquedos receber uma lista invalida", () => {
+    const animal = new Animal("Rex", "cão", ["RATO", "BOLA"]);
+    const brinquedos = ["BOLA", "RATO", "SKATE"];
+    const resultado = animal.separarBrinquedos(brinquedos);
+    expect(resultado).toBe(false);
+  });
 });

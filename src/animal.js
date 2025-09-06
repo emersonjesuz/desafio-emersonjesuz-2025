@@ -25,6 +25,9 @@ export class Animal {
   }
 
   checarBrinquedoFavorito(brinquedos) {
+    return this.separarBrinquedos(brinquedos);
+  }
+  separarBrinquedos(brinquedos) {
     let index = 0;
     for (const brinquedo of brinquedos) {
       if (brinquedo === this.brinquedos[index]) {
