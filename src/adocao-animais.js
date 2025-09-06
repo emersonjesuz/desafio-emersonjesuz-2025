@@ -1,8 +1,8 @@
 export class AdocaoAnimais {
   animaisJaTratados = [];
   brinquedosDosGatos = [];
-  countAnimaisPessoa1 = 0;
-  countAnimaisPessoa2 = 0;
+  contaAnimaisPessoa1 = 0;
+  contaAnimaisPessoa2 = 0;
   pessoaDoAnimalLoco = "";
 
   executar(brinquedosPessoa1, brinquedosPessoa2, animais) {
@@ -19,14 +19,14 @@ export class AdocaoAnimais {
           this.pessoaDoAnimalLoco = vaiPessoa1 ? "pessoa 1" : "pessoa 2";
         }
 
-        if (vaiPessoa1 && this.countAnimaisPessoa1 < 3) {
+        if (vaiPessoa1 && this.contaAnimaisPessoa1 < 3) {
           this.animaisJaTratados.push({ status: "pessoa 1", ...animal });
-          this.countAnimaisPessoa1++;
+          this.contaAnimaisPessoa1++;
           continue;
         }
-        if (vaiPessoa2 && this.countAnimaisPessoa2 < 3) {
+        if (vaiPessoa2 && this.contaAnimaisPessoa2 < 3) {
           this.animaisJaTratados.push({ status: "pessoa 2", ...animal });
-          this.countAnimaisPessoa2++;
+          this.contaAnimaisPessoa2++;
           continue;
         }
       }
@@ -51,15 +51,8 @@ export class AdocaoAnimais {
   }
 
   verificarAdocaoDoLoco() {
-    if (this.pessoaDoAnimalLoco === "pessoa 1" && this.countAnimaisPessoa1 <= 1) {
-      this.animaisJaTratados = this.animaisJaTratados.map((animal) => {
-        if (animal.nome === "Loco" && !animal.temBrinquedosSequencia) {
-          return { ...animal, status: "abrigo" };
-        }
-        return animal;
-      });
-    }
-    if (this.pessoaDoAnimalLoco === "pessoa 2" && this.countAnimaisPessoa2 <= 1) {
+    const contaAnimais = this.pessoaDoAnimalLoco === "pessoa 1" ? this.contaAnimaisPessoa1 : this.contaAnimaisPessoa2;
+    if (contaAnimais <= 1) {
       this.animaisJaTratados = this.animaisJaTratados.map((animal) => {
         if (animal.nome === "Loco" && !animal.temBrinquedosSequencia) {
           return { ...animal, status: "abrigo" };
