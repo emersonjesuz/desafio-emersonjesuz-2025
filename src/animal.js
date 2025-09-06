@@ -25,7 +25,7 @@ export class Animal {
   }
 
   checarBrinquedoFavorito(brinquedos) {
-    return this.separarBrinquedos(brinquedos);
+    return this.nome === "Loco" ? this.separarBrinquedosDoLoco(brinquedos) : this.separarBrinquedos(brinquedos);
   }
   separarBrinquedos(brinquedos) {
     let index = 0;
