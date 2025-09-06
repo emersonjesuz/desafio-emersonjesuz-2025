@@ -28,7 +28,7 @@ export class Animal {
 
   checarBrinquedoFavorito(brinquedos) {
     this.temBrinquedosSequencia = this.separarBrinquedos(brinquedos);
-    if (this.nome === "Loco") {
+    if (this.nome === "Loco" && !this.temBrinquedosSequencia) {
       return this.separarBrinquedosDoLoco(brinquedos);
     }
     return this.temBrinquedosSequencia;
