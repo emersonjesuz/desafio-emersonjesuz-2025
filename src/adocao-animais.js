@@ -1,12 +1,12 @@
 export class AdocaoAnimais {
   animaisJaTratados = [];
   brinquedosDosGatos = [];
+  countAnimaisPessoa1 = 0;
+  countAnimaisPessoa2 = 0;
+
+  pessoaDoAnimalLoco = "";
 
   executar(brinquedosPessoa1, brinquedosPessoa2, animais) {
-    let countAnimaisPessoa1 = 0;
-    let countAnimaisPessoa2 = 0;
-
-    let pessoaDoAnimalLoco = "";
     for (const animal of animais) {
       const vaiPessoa1 = animal.checarBrinquedoFavorito(brinquedosPessoa1);
       const vaiPessoa2 = animal.checarBrinquedoFavorito(brinquedosPessoa2);
@@ -21,38 +21,23 @@ export class AdocaoAnimais {
       if (!this.verificarAdocaoDeGatos(animal)) continue;
 
       if (animal.nome === "Loco") {
-        pessoaDoAnimalLoco = vaiPessoa1 ? "pessoa 1" : "pessoa 2";
+        this.pessoaDoAnimalLoco = vaiPessoa1 ? "pessoa 1" : "pessoa 2";
       }
 
-      if (vaiPessoa1 && countAnimaisPessoa1 < 3) {
+      if (vaiPessoa1 && this.countAnimaisPessoa1 < 3) {
         this.animaisJaTratados.push({ status: "pessoa 1", ...animal });
-        countAnimaisPessoa1++;
+        this.countAnimaisPessoa1++;
         continue;
       }
-      if (vaiPessoa2 && countAnimaisPessoa2 < 3) {
+      if (vaiPessoa2 && this.countAnimaisPessoa2 < 3) {
         this.animaisJaTratados.push({ status: "pessoa 2", ...animal });
+        this.countAnimaisPessoa2++;
         continue;
       }
       this.animaisJaTratados.push({ status: "abrigo", ...animal });
     }
 
-    if (pessoaDoAnimalLoco === "pessoa 1" && countAnimaisPessoa1 <= 1) {
-      this.animaisJaTratados = this.animaisJaTratados.map((animal) => {
-        if (animal.nome === "Loco" && !animal.temBrinquedosSequencia) {
-          return { ...animal, status: "abrigo" };
-        }
-        return animal;
-      });
-    }
-    if (pessoaDoAnimalLoco === "pessoa 2" && countAnimaisPessoa2 <= 1) {
-      this.animaisJaTratados = this.animaisJaTratados.map((animal) => {
-        if (animal.nome === "Loco" && !animal.temBrinquedosSequencia) {
-          return { ...animal, status: "abrigo" };
-        }
-        return animal;
-      });
-    }
-
+    this.verificarAdocaoDoLoco();
     this.animaisJaTratados = this.animaisJaTratados.sort((a, b) => a.nome.localeCompare(b.nome));
     return { lista: this.animaisJaTratados.map((animal) => `${animal.nome} - ${animal.status}`) };
   }
@@ -67,5 +52,24 @@ export class AdocaoAnimais {
       this.brinquedosDosGatos.push(...animal.brinquedos);
     }
     return true;
+  }
+
+  verificarAdocaoDoLoco() {
+    if (this.pessoaDoAnimalLoco === "pessoa 1" && this.countAnimaisPessoa1 <= 1) {
+      this.animaisJaTratados = this.animaisJaTratados.map((animal) => {
+        if (animal.nome === "Loco" && !animal.temBrinquedosSequencia) {
+          return { ...animal, status: "abrigo" };
+        }
+        return animal;
+      });
+    }
+    if (this.pessoaDoAnimalLoco === "pessoa 2" && this.countAnimaisPessoa2 <= 1) {
+      this.animaisJaTratados = this.animaisJaTratados.map((animal) => {
+        if (animal.nome === "Loco" && !animal.temBrinquedosSequencia) {
+          return { ...animal, status: "abrigo" };
+        }
+        return animal;
+      });
+    }
   }
 }
