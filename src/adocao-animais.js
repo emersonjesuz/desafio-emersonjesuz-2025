@@ -1,10 +1,11 @@
 export class AdocaoAnimais {
   animaisJaTratados = [];
+  brinquedosDosGatos = [];
 
   executar(brinquedosPessoa1, brinquedosPessoa2, animais) {
     let countAnimaisPessoa1 = 0;
     let countAnimaisPessoa2 = 0;
-    const brinquedosDosGatos = [];
+
     let pessoaDoAnimalLoco = "";
     for (const animal of animais) {
       const vaiPessoa1 = animal.checarBrinquedoFavorito(brinquedosPessoa1);
@@ -17,14 +18,7 @@ export class AdocaoAnimais {
         continue;
       }
 
-      if (animal.especie === "gato") {
-        const existeBrinquedo = brinquedosDosGatos.some((brinquedo) => animal.brinquedos.includes(brinquedo));
-        if (existeBrinquedo) {
-          this.animaisJaTratados.push({ status: "abrigo", ...animal });
-          continue;
-        }
-        brinquedosDosGatos.push(...animal.brinquedos);
-      }
+      if (!this.verificarAdocaoDeGatos(animal)) continue;
 
       if (animal.nome === "Loco") {
         pessoaDoAnimalLoco = vaiPessoa1 ? "pessoa 1" : "pessoa 2";
@@ -55,5 +49,17 @@ export class AdocaoAnimais {
 
     this.animaisJaTratados = this.animaisJaTratados.sort((a, b) => a.nome.localeCompare(b.nome));
     return { lista: this.animaisJaTratados.map((animal) => `${animal.nome} - ${animal.status}`) };
+  }
+
+  verificarAdocaoDeGatos(animal) {
+    if (animal.especie === "gato") {
+      const existeBrinquedo = this.brinquedosDosGatos.some((brinquedo) => animal.brinquedos.includes(brinquedo));
+      if (existeBrinquedo) {
+        this.animaisJaTratados.push({ status: "abrigo", ...animal });
+        return false;
+      }
+      this.brinquedosDosGatos.push(...animal.brinquedos);
+    }
+    return true;
   }
 }
