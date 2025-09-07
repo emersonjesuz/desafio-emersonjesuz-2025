@@ -1,3 +1,5 @@
+import { BrinquedoInvalidoErro } from "./erros";
+
 const BrinquedosEnum = {
   RATO: "RATO",
   BOLA: "BOLA",
@@ -10,19 +12,19 @@ const BrinquedosEnum = {
 export class ExtratorBrinquedos {
   static extrair(brinquedosString) {
     if (!brinquedosString.trim()) {
-      throw new Error("Brinquedo inválido");
+      throw new BrinquedoInvalidoErro();
     }
     const listaBrinquedos = brinquedosString.split(",");
     if (listaBrinquedos.length <= 1) {
-      throw new Error("Brinquedo inválido");
+      throw new BrinquedoInvalidoErro();
     }
     const brinquedosUnicos = new Set();
     for (const brinquedo of listaBrinquedos) {
       if (!BrinquedosEnum[brinquedo]) {
-        throw new Error("Brinquedo inválido");
+        throw new BrinquedoInvalidoErro();
       }
       if (brinquedosUnicos.has(brinquedo)) {
-        throw new Error("Brinquedo inválido");
+        throw new BrinquedoInvalidoErro();
       }
       brinquedosUnicos.add(brinquedo);
     }

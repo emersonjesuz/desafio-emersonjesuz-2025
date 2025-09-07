@@ -3,3 +3,9 @@ export class AnimalInvalidoErro extends Error {
     super("Animal inválido");
   }
 }
+
+export class BrinquedoInvalidoErro extends Error {
+  constructor() {
+    super("Brinquedo inválido");
+  }
+}
