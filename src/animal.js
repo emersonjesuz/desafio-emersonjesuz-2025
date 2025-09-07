@@ -1,3 +1,5 @@
+import { AnimalInvalidoErro } from "./erros";
+
 export class Animal {
   nome;
   especie;
@@ -15,15 +17,15 @@ export class Animal {
   }
 
   validaNome(nome) {
-    if (!nome || !nome.trim()) throw new Error("Animal invalido");
+    if (!nome || !nome.trim()) throw new AnimalInvalidoErro();
   }
 
   validaEspecie(especie) {
-    if (!especie || !especie.trim()) throw new Error("Animal invalido");
+    if (!especie || !especie.trim()) throw new AnimalInvalidoErro();
   }
 
   validaBrinquedos(brinquedos) {
-    if (!Array.isArray(brinquedos) || !brinquedos.length) throw new Error("Animal invalido");
+    if (!Array.isArray(brinquedos) || !brinquedos.length) throw new AnimalInvalidoErro();
   }
 
   checarBrinquedoFavorito(brinquedos) {

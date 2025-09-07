@@ -7,16 +7,16 @@ describe("Animal", () => {
   });
 
   test("Deve rejeitar um animal com nome invalido", () => {
-    expect(() => new Animal("", "cão", ["RATO", "BOLA"])).toThrow("Animal invalido");
+    expect(() => new Animal("", "cão", ["RATO", "BOLA"])).toThrow("Animal inválido");
   });
 
   test("Deve rejeitar um animal com especie invalido", () => {
-    expect(() => new Animal("Rex", "", ["RATO", "BOLA"])).toThrow("Animal invalido");
+    expect(() => new Animal("Rex", "", ["RATO", "BOLA"])).toThrow("Animal inválido");
   });
 
   test("Deve rejeitar um animal com brinquedos invalido", () => {
-    expect(() => new Animal("Rex", "cão", "")).toThrow("Animal invalido");
-    expect(() => new Animal("Rex", "cão", [])).toThrow("Animal invalido");
+    expect(() => new Animal("Rex", "cão", "")).toThrow("Animal inválido");
+    expect(() => new Animal("Rex", "cão", [])).toThrow("Animal inválido");
   });
 
   test("Deve retorna um verdadeiro se o metodo checarBrinquedoFavorito receber uma lista valida", () => {

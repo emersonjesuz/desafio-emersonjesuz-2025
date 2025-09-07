@@ -1,21 +1,22 @@
+import { AnimalInvalidoErro } from "./erros";
+
 export class ExtratorAnimais {
   static extrair(animaisString, animaisDoAbrigo) {
     if (!animaisString.trim()) {
-      throw new Error("Animal inválido");
+      throw new AnimalInvalidoErro();
     }
     const listaAnimais = animaisString.split(",");
     if (listaAnimais.length <= 1) {
-      throw new Error("Animal inválido");
+      throw new AnimalInvalidoErro();
     }
-
     const animaisUnicos = new Map();
     for (const animal of listaAnimais) {
       const temAnimal = animaisDoAbrigo.find((animalDoAbrigo) => animalDoAbrigo.nome === animal);
       if (!temAnimal) {
-        throw new Error("Animal inválido");
+        throw new AnimalInvalidoErro();
       }
       if (animaisUnicos.get(animal)) {
-        throw new Error("Animal inválido");
+        throw new AnimalInvalidoErro();
       }
       animaisUnicos.set(animal, temAnimal);
     }
